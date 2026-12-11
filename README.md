@@ -112,8 +112,8 @@ Running all cells sequentially writes the following output files to the active w
 * `feature_distribution.png` — Cross-dataset `is_https` and `has_www` prevalence comparison chart (`300 DPI`)
 * `feature_ablation.png` — Shortcut-learning ablation chart comparing precision and recall with and without protocol/subdomain features (`300 DPI`)
 * `random_forest_search.pkl` — Serialized `RandomizedSearchCV` model artifact saved via `joblib`
-* `random_forest_hyperparameter_results.csv` — Ranked cross-validation performance table across all evaluated Random Forest configurations[cite: 11, 16, 19, 27, 33]
+* `random_forest_hyperparameter_results.csv` — Ranked cross-validation performance table across all evaluated Random Forest configurations
 
 > [!TIP]
 > **Reproducibility Note**
-> Every train-test split (`80/20` stratified), cross-validation fold (`3-fold StratifiedKFold`), and classifier initialization is locked to **`random_state=42`** so all metrics and confusion matrices reproduce deterministically[cite: 14, 15, 21, 26].
+> Every train-test split (`80/20` stratified), cross-validation fold (`3-fold StratifiedKFold`), and classifier initialization is locked to **`random_state=42`** so all metrics and confusion matrices reproduce deterministically.
