@@ -19,7 +19,7 @@ Additionally, the notebook includes a cross-dataset feature ablation study demon
 
 ## Execution Environment
 
-- **PLATFORM:** Google Collab
+- **PLATFORM:** Google Colab
 - **LANGUAGE:** Python 3.14.10
 - **REQUIRED LIBRARIES:**
   - `scikit-learn==1.10.0`
@@ -32,7 +32,7 @@ Additionally, the notebook includes a cross-dataset feature ablation study demon
 
 > [!WARNING]
 > ### Important Dependency Note (`scikit-learn==1.10.0`)
-> This codebase explicitly requires ***`scikit-learn` version `1.10.0`***. because 1.9 will break since it doesn't have "alpha" has a hyperparameter for logistic regression
+> This codebase explicitly requires ***`scikit-learn` version `1.10.0`*** as version 1.9 does not support the alpha hyperparameter for LogisticRegression.
 
 ```diff
 + scikit-learn==1.10.0
@@ -90,21 +90,21 @@ Once dependencies are installed (Step 1), `scikit-learn==1.10.0` is verified (St
 
 | Metric | Logistic Regression | Decision Tree | Random Forest |
 | :--- | :---: | :---: | :---: |
-| **Accuracy** | 0.9262 | 0.9519 | **0.9592** |
-| **Precision** | 0.8793 | **0.9507** | 0.9470 |
-| **Recall** | 0.7904 | 0.8361 | **0.8732** |
-| **F1 Score** | 0.8324 | 0.8898 | **0.9086** |
-| **ROC-AUC** | 0.9425 | 0.9690 | **0.9820** |
-| **Log Loss** | 0.2315 | 0.1849 | **0.1193** |
-| **CV Precision** | 0.8835 | **0.9511** | 0.9469 |
-| **Tuning Time (s)** | 6.5575 | **5.9176** | 184.0308 |
-| **Training Time (s)** | **0.4061** | 0.6218 | 40.5800 |
-| **Prediction Time (s)** | **0.0077** | **0.0077** | 1.9899 |
+| **Accuracy** | 0.9254 | 0.9519 | **0.9591** |
+| **Precision** | 0.8784 | **0.9495** | 0.9465 |
+| **Recall** | 0.7872 | 0.8370 | **0.8731** |
+| **F1 Score** | 0.8303 | 0.8897 | **0.9084** |
+| **ROC-AUC** | 0.9426 | 0.9690 | **0.9820** |
+| **Log Loss** | 0.2307 | 0.1830 | **0.1194** |
+| **CV Precision** | 0.8830 | **0.9514** | 0.9470 |
+| **Tuning Time (s)** | 6.6353 | **5.8389** | 186.3353 |
+| **Training Time (s)** | **0.3986** | 0.5791 | 39.5736 |
+| **Prediction Time (s)** | 0.0082 | **0.0071** | 2.0507 |
 
 > [!NOTE]
 > **Key Model Trade-Off Summary**
-> * **Decision Tree** (`max_depth=13`, `criterion="entropy"`) achieved the highest **Precision (`0.9507`)** and **CV Precision (`0.9511`)**, making it the strictest filter against false positives with near-instant inference (`0.0077s`).
-> * **Random Forest** (`n_estimators=200`, `max_depth=30`) achieved the strongest overall generalization across **Accuracy (`0.9592`)**, **Recall (`0.8732`)**, **F1 Score (`0.9086`)**, **ROC-AUC (`0.9820`)**, and **Log Loss (`0.1193`)**, catching significantly more malicious URLs with only a `0.0037` difference in precision.
+> * **Decision Tree** (`max_depth=13`, `criterion="entropy"`) achieved the highest **Precision (`0.9495`)** and **CV Precision (`0.9514`)**, making it the strictest filter against false positives with near-instant inference (`0.0071s`).
+> * **Random Forest** (`n_estimators=200`, `max_depth=30`) achieved the strongest overall generalization across **Accuracy (`0.9591`)**, **Recall (`0.8731`)**, **F1 Score (`0.9084`)**, **ROC-AUC (`0.9820`)**, and **Log Loss (`0.1194`)**, catching significantly more malicious URLs with only a `0.0030` difference in precision.
 
 #### Generated Output Artifacts
 Running all cells sequentially writes the following output files to the active working directory:
